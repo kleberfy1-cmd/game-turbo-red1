@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>⚡ GAME TURBO RED - Power Booster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0000 0%, #1a0000 50%, #0a0000 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 40px;
+            background: rgba(20, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        /* Header com neon vermelho */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff0000, #cc0000, #8b0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px rgba(255,0,0,0.5); }
+            50% { opacity: 0.9; text-shadow: 0 0 40px rgba(255,0,0,0.8); }
+        }
+
+        .subtitle {
+            color: #ff4444;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Card de status turbo */
+        .turbo-card {
+            background: linear-gradient(135deg, #1a0000, #0a0000);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ff0000;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .turbo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 70%);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .turbo-status {
+            font-size: 1.2rem;
+            color: #ff6666;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .turbo-boost {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Botão turbo principal */
+        .turbo-btn {
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .turbo-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 10px rgba(255, 0, 0, 0.4);
+        }
+
+        .turbo-btn.active {
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Métricas de performance */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: rgba(30, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ff3333;
+        }
+
+        .metric-label {
+            color: #ff8888;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-value {
+            color: #ff0000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Lista de jogos */
+        .games-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #ff4444;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #ff0000, transparent);
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(270deg, #ff0000, transparent);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .game-card {
+            background: rgba(40, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #ff3333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:active {
+            transform: scale(0.95);
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        .game-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .game-name {
+            color: #ff9999;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Botões de otimização */
+        .optimization-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .opt-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(30, 0, 0, 0.8);
+            border: 1px solid #ff3333;
+            border-radius: 25px;
+            color: #ff6666;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .opt-btn:active {
+            transform: scale(0.95);
+            background: #ff0000;
+            color: white;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #ff0000;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            white-space: nowrap;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Animação de partículas */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            width: 4px;
+            height: 4px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: particleFloat 1s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">⚡ GAME TURBO RED ⚡</div>
+            <div class="subtitle">POWER BOOSTER · ULTRA PERFORMANCE</div>
+        </div>
+
+        <div class="turbo-card">
+            <div class="turbo-status">🚀 STATUS DO TURBO</div>
+            <div class="turbo-boost" id="turboStatusText">DESATIVADO</div>
+        </div>
+
+        <button class="turbo-btn" id="turboBtn">🔴 ATIVAR TURBO</button>
+
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-label">📊 CPU USAGE</div>
+                <div class="metric-value" id="cpuValue">0%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">💾 RAM LIVRE</div>
+                <div class="metric-value" id="ramValue">0 MB</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">🌡️ TEMPERATURA</div>
+                <div class="metric-value" id="tempValue">32°C</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">⚡ FPS ESTIMADO</div>
+                <div class="metric-value" id="fpsValue">60</div>
+            </div>
+        </div>
+
+        <div class="optimization-buttons">
+            <button class="opt-btn" data-action="clear">🗑️ LIMPAR RAM</button>
+            <button class="opt-btn" data-action="kill">💀 MATAR APPS</button>
+            <button class="opt-btn" data-action="priority">⚡ ALTA PRIORIDADE</button>
+            <button class="opt-btn" data-action="cool">❄️ RESFRIAR</button>
+        </div>
+
+        <div class="games-section">
+            <div class="section-title">🎮 JOGOS OTIMIZADOS</div>
+            <div class="games-grid">
+                <div class="game-card" data-game="Free Fire">
+                    <div class="game-icon">🔥</div>
+                    <div class="game-name">Free Fire</div>
+                </div>
+                <div class="game-card" data-game="Mobile Legends">
+                    <div class="game-icon">⚔️</div>
+                    <div class="game-name">Mobile Legends</div>
+                </div>
+                <div class="game-card" data-game="Call of Duty">
+                    <div class="game-icon">🔫</div>
+                    <div class="game-name">Call of Duty</div>
+                </div>
+                <div class="game-card" data-game="PUBG Mobile">
+                    <div class="game-icon">🏆</div>
+                    <div class="game-name">PUBG Mobile</div>
+                </div>
+                <div class="game-card" data-game="Genshin Impact">
+                    <div class="game-icon">✨</div>
+                    <div class="game-name">Genshin Impact</div>
+                </div>
+                <div class="game-card" data-game="Wild Rift">
+                    <div class="game-icon">🎯</div>
+                    <div class="game-name">Wild Rift</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Estado do turbo
+        let turboActive = false;
+        let monitorInterval;
+        
+        // Métricas simuladas (em um app real, seriam dados reais do sistema)
+        let cpu = 45;
+        let ram = 2048;
+        let temp = 38;
+        let fps = 60;
+        
+        // Elementos DOM
+        const turboBtn = document.getElementById('turboBtn');
+        const turboStatusText = document.getElementById('turboStatusText');
+        const cpuValue = document.getElementById('cpuValue');
+        const ramValue = document.getElementById('ramValue');
+        const tempValue = document.getElementById('tempValue');
+        const fpsValue = document.getElementById('fpsValue');
+        const toast = document.getElementById('toast');
+        
+        // Função para mostrar notificação
+        function showToast(message, isError = false) {
+            toast.textContent = message;
+            toast.style.background = isError ? '#cc0000' : '#ff0000';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Criar efeito de partículas
+        function createParticles(x, y) {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = (x || window.innerWidth / 2) + (Math.random() - 0.5) * 50 + 'px';
+                particle.style.top = (y || window.innerHeight / 2) + (Math.random() - 0.5) * 50 + 'px';
+                particle.style.animationDuration = 0.5 + Math.random() * 0.5 + 's';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+        
+        // Ativar/Desativar Turbo
+        function toggleTurbo() {
+            if (!turboActive) {
+                // Ativar turbo
+                turboActive = true;
+                turboBtn.textContent = '🟢 TURBO ATIVADO';
+                turboBtn.classList.add('active');
+                turboStatusText.textContent = 'ATIVADO ⚡';
+                turboStatusText.style.color = '#00ff00';
+                turboStatusText.style.textShadow = '0 0 15px #00ff00';
+                
+                // Otimizações do turbo
+                cpu = Math.max(15, cpu - 25);
+                temp = Math.max(32, temp - 3);
+                fps = Math.min(120, fps + 40);
+                
+                updateMetrics();
+                showToast('⚡ TURBO ATIVADO! Performance máxima! ⚡');
+                createParticles();
+                
+                // Animação de vibração (se suportado)
+                if (navigator.vibrate) navigator.vibrate(200);
+            } else {
+                // Desativar turbo
+                turboActive = false;
+                turboBtn.textContent = '🔴 ATIVAR TURBO';
+                turboBtn.classList.remove('active');
+                turboStatusText.textContent = 'DESATIVADO';
+                turboStatusText.style.color = '#ff0000';
+                turboStatusText.style.textShadow = '0 0 10px #ff0000';
+                
+                // Voltar valores normais
+                cpu = Math.min(65, cpu + 20);
+                temp = Math.min(45, temp + 2);
+                fps = Math.max(60, fps - 30);
+                
+                updateMetrics();
+                showToast('💤 Turbo desativado. Modo normal.');
+                if (navigator.vibrate) navigator.vibrate(100);
+            }
+        }
+        
+        // Atualizar métricas na tela
+        function updateMetrics() {
+            cpuValue.textContent = Math.floor(cpu) + '%';
+            ramValue.textContent = Math.floor(ram) + ' MB';
+            tempValue.textContent = Math.floor(temp) + '°C';
+            fpsValue.textContent = Math.floor(fps);
+            
+            // Mudar cores baseado no valor
+            cpuValue.style.color = cpu > 70 ? '#ff4444' : (cpu > 40 ? '#ffaa44' : '#44ff44');
+            tempValue.style.color = temp > 45 ? '#ff4444' : (temp > 38 ? '#ffaa44' : '#44ff44');
+            fpsValue.style.color = fps > 80 ? '#44ff44' : (fps > 50 ? '#ffaa44' : '#ff4444');
+        }
+        
+        // Simular monitoramento de sistema
+        function startMonitoring() {
+            monitorInterval = setInterval(() => {
+                if (turboActive) {
+                    // Em modo turbo, mantém performance
+                    cpu = Math.max(15, cpu + (Math.random() - 0.5) * 3);
+                    temp = Math.max(32, temp + (Math.random() - 0.3) * 1);
+                    ram = Math.max(1500, ram + (Math.random() - 0.5) * 10);
+                    fps = Math.min(120, Math.max(75, fps + (Math.random() - 0.5) * 2));
+                } else {
+                    // Modo normal
+                    cpu = Math.min(85, Math.max(25, cpu + (Math.random() - 0.5) * 5));
+                    temp = Math.min(55, Math.max(32, temp + (Math.random() - 0.3) * 1.5));
+                    ram = Math.min(2800, Math.max(1200, ram + (Math.random() - 0.5) * 15));
+                    fps = Math.min(75, Math.max(45, fps + (Math.random() - 0.5) * 2));
+                }
+                updateMetrics();
+            }, 1500);
+        }
+        
+        // Limpar RAM
+        function clearRam() {
+            if (turboActive) {
+                ram = Math.max(800, ram - 400);
+                showToast('🗑️ RAM liberada! +400MB disponíveis');
+            } else {
+                ram = Math.max(1000, ram - 200);
+                showToast('🗑️ Cache limpo! +200MB disponíveis');
+            }
+            updateMetrics();
+            if (navigator.vibrate) navigator.vibrate(50);
+            createParticles();
+        }
+        
+        // Matar apps em segundo plano
+        function killApps() {
+            showToast('💀 Apps em segundo plano finalizados!');
+            cpu = Math.max(20, cpu - 15);
+            ram = Math.max(800, ram - 300);
+            if (turboActive) {
+                fps = Math.min(120, fps + 15);
+            }
+            updateMetrics();
+            if (navigator.vibrate) navigator.vibrate(100);
+            createParticles();
+        }
+        
+        // Alta prioridade
+        function highPriority() {
+            showToast('⚡ Prioridade máxima ativada para o jogo!');
+            if (turboActive) {
+                fps = Math.min(120, fps + 25);
+                cpu = Math.max(15, cpu - 10);
+            } else {
+                fps = Math.min(90, fps + 15);
+                cpu = Math.max(25, cpu - 5);
+            }
+            updateMetrics();
+            if (navigator.vibrate) navigator.vibrate(70);
+            createParticles();
+        }
+        
+        // Resfriar sistema
+        function coolSystem() {
+            showToast('❄️ Sistema resfriado! Temperatura reduzida');
+            temp = Math.max(28, temp - 6);
+            if (turboActive) {
+                fps = Math.min(120, fps + 10);
+            }
+            updateMetrics();
+            if (navigator.vibrate) navigator.vibrate(80);
+            createParticles();
+        }
+        
+        // Iniciar jogo
+        function launchGame(gameName) {
+            showToast(`🎮 Iniciando ${gameName} com${turboActive ? ' TURBO' : ''}...`);
+            
+            if (turboActive) {
+                // Efeito especial quando inicia com turbo
+                createParticles();
+                setTimeout(() => {
+                    showToast(`✅ ${gameName} otimizado! Performance +40%`);
+                }, 1000);
+            } else {
+                showToast(`💡 Dica: Ative o Turbo para melhor performance!`);
+            }
+            
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        }
+        
+        // Event Listeners
+        turboBtn.addEventListener('click', toggleTurbo);
+        
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const action = btn.dataset.action;
+                switch(action) {
+                    case 'clear': clearRam(); break;
+                    case 'kill': killApps(); break;
+                    case 'priority': highPriority(); break;
+                    case 'cool': coolSystem(); break;
+                }
+            });
+        });
+        
+        document.q
